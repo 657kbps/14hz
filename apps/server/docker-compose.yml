@@ -1,0 +1,17 @@
+services:
+  server:
+    build:
+      context: ../..
+      dockerfile: apps/server/Dockerfile
+    container_name: 14hz-server
+    restart: unless-stopped
+    ports:
+      - '9000:9000'
+    environment:
+      PORT: '9000'
+      CORS_ORIGIN: '*'
+      # HTTPS: "true"
+      # SSL_KEY: "/app/ssl/privkey.pem"
+      # SSL_CERT: "/app/ssl/fullchain.pem"
+    # volumes:
+    #   - ./ssl:/app/ssl:ro

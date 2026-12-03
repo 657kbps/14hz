@@ -1,0 +1,325 @@
+.container {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+
+  width: 100vw;
+  height: 100vh;
+
+  min-width: 440px;
+  min-height: 320px;
+  max-width: 1100px;
+  max-height: 720px;
+
+  border-radius: 12px;
+
+  background-color: var(--md-ref-palette-primary95);
+}
+
+.leftPanel {
+  flex: 1;
+  max-width: min(max(20vw, 200px), 240px);
+  height: 100%;
+
+  display: flex;
+  flex-direction: column;
+}
+
+.actionPanel {
+  width: calc(100% - 64px);
+  height: fit-content;
+
+  padding: 16px;
+  margin: 16px;
+  margin-top: 0;
+
+  background-color: var(--md-ref-palette-secondary95);
+  border-top: 1px solid var(--md-sys-color-outline-variant);
+
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.userList {
+  flex: 1;
+  overflow-y: auto;
+}
+.userList::-webkit-scrollbar {
+  display: none;
+}
+
+.user {
+  position: relative;
+  font-size: 13px;
+  margin: 16px;
+  padding: 16px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  border-radius: 12px;
+  cursor: pointer;
+  user-select: none;
+  transition: border ease 0.16s;
+  overflow: visible;
+  color: var(--md-sys-color-on-secondary-container);
+  background-color: var(--md-sys-color-secondary-container);
+  opacity: 0;
+
+  display: flex;
+  flex-direction: row;
+
+  animation: scale-in ease-in-out 100ms 160ms forwards;
+}
+
+.user:hover {
+  color: var(--md-sys-color-on-primary-container);
+  background-color: var(--md-sys-color-primary-container);
+}
+
+.user > div:first-child {
+  flex: 1;
+  overflow: hidden;
+}
+
+.user > div:last-child {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  opacity: 0.5;
+}
+
+.user > div:last-child > md-icon {
+  transform: scale(0.8);
+  margin-left: 8px;
+}
+
+.userName {
+  color: inherit;
+  text-overflow: ellipsis;
+  font-size: 14px;
+}
+
+.userOptions {
+  visibility: hidden;
+  pointer-events: none;
+  position: absolute;
+  padding: 8px;
+  border-radius: 12px;
+  color: var(--md-sys-color-on-primary-container);
+  background-color: var(--md-sys-color-primary-container);
+  z-index: 100;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  opacity: 0;
+  transition: opacity 0.16s ease-in-out;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.user:hover .userOptions {
+  opacity: 1;
+  pointer-events: all;
+  visibility: visible;
+}
+
+.user[data-active='true'] {
+  border: 2px solid green;
+}
+
+.rightPanel {
+  display: flex;
+  flex-direction: column;
+  height: calc(100% - 32px);
+
+  flex: 2;
+
+  margin: 16px;
+  margin-left: 0;
+  border-radius: 12px;
+
+  background-color: var(--md-ref-palette-secondary98);
+}
+
+.messageList {
+  flex: 2;
+  overflow-y: scroll;
+  padding-top: 8px;
+  position: relative;
+  max-width: 100%;
+}
+.messageList::-webkit-scrollbar {
+  display: none;
+}
+
+.message {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin: 0 16px;
+  margin-bottom: 4px;
+  opacity: 0;
+  width: calc(100% - 32px);
+  animation: slide-up ease-in-out 160ms forwards;
+}
+
+.messageFrom {
+  font-size: 12px;
+  margin-bottom: 4px;
+  margin-left: 4px;
+  color: var(--md-sys-color-on-secondary-container);
+  user-select: none;
+}
+
+.messageContent {
+  padding: 8px 12px;
+  color: var(--md-sys-color-on-secondary-container);
+  border-radius: 8px;
+  background-color: var(--md-sys-color-secondary-container);
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  font-size: 14px;
+}
+
+.message[data-mine='true'] {
+  align-items: flex-end;
+}
+
+.message[data-mine='true'] .messageContent {
+  color: var(--md-sys-color-on-tertiary-container);
+  background-color: var(--md-sys-color-tertiary-container);
+}
+
+.message[data-mine='true'] .messageFrom {
+  display: none;
+}
+
+.systemMessage {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 0;
+  user-select: none;
+}
+
+.systemMessage > span {
+  width: fit-content;
+  max-width: 200px;
+  padding: 8px 32px;
+  color: var(--md-sys-color-on-secondary-container);
+  border-radius: 99px;
+  background-color: var(--md-ref-palette-secondary95);
+  text-align: center;
+
+  font-size: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  opacity: 0;
+  animation: scale-in ease-in-out 160ms forwards;
+}
+
+.systemMessage + .message {
+  margin-top: 12px;
+}
+.message + .systemMessage {
+  padding-top: 0;
+}
+
+.messageTime {
+  user-select: none;
+  margin-top: 4px;
+  margin-left: 4px;
+  font-size: 10px;
+  opacity: 0;
+  transition: opacity ease 0.16s;
+}
+
+.message:hover .messageTime {
+  opacity: 0.4;
+}
+
+.inputArea {
+  height: fit-content;
+  margin: 16px;
+  border-radius: 12px;
+  overflow: hidden;
+
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.input {
+  flex: 1;
+  resize: none;
+  width: 100%;
+  box-sizing: border-box;
+  outline: unset;
+  border: unset;
+  border-radius: 12px;
+  padding: 16px;
+  margin-right: 16px;
+  background-color: white;
+  font-size: 14px;
+}
+
+.latencyGreat {
+  color: rgb(10, 162, 10);
+}
+
+.latencyGood {
+  color: rgb(236, 162, 26);
+}
+
+.latencyBad {
+  color: rgb(199, 61, 61);
+}
+
+.fabWrap {
+  position: fixed;
+  right: 48px;
+  bottom: 48px;
+}
+
+.soundActions {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-evenly;
+  width: 100%;
+}
+
+.audioConnectionState {
+  color: var(--md-sys-color-secondary);
+}
+
+@keyframes scale-in {
+  from {
+    transform: scale(0);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes slide-up {
+  from {
+    transform: translateY(10px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0px);
+    opacity: 1;
+  }
+}

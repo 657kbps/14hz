@@ -1,0 +1,47 @@
+.container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+
+  width: 100vw;
+  height: 100vh;
+}
+
+.form {
+  width: min(40%, 300px);
+  display: flex;
+  flex-direction: column;
+}
+
+.version {
+  position: fixed;
+  bottom: 1em;
+  right: 1em;
+}
+
+.error {
+  color: red;
+  text-align: start;
+  width: 100%;
+}
+
+.error[data-visible='true'] {
+  opacity: 1;
+  bottom: 10vh;
+}
+
+.roomHint {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  text-align: center;
+  padding: 8px;
+  color: var(--md-sys-color-on-tertiary-container);
+  background-color: var(--md-sys-color-tertiary-container);
+}
+
+.roomHint > span {
+  color: var(--md-sys-color-primary);
+}
