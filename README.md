@@ -4,12 +4,6 @@ A low-latency **WebRTC + Socket.IO** voice and text room application built as a 
 
 ## UI Preview
 
-### Start / Connect
-
-![14Hz Start Screen](docs/screenshots/start.png)
-
-### Voice & Chat Room
-
 ![14Hz Voice and Chat Room](docs/screenshots/room.png)
 
 ## Architecture

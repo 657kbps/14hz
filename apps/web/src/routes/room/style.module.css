@@ -59,6 +59,7 @@
   padding: 16px;
   overflow: hidden;
   text-overflow: ellipsis;
+  border: 2px solid transparent;
   border-radius: 12px;
   cursor: pointer;
   user-select: none;
@@ -131,7 +132,7 @@
 }
 
 .user[data-active='true'] {
-  border: 2px solid green;
+  border-color: rgb(10, 162, 10);
 }
 
 .rightPanel {
