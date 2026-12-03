@@ -2,8 +2,6 @@
 
 A low-latency **WebRTC + Socket.IO** voice and text room application built as a TypeScript monorepo managed with **[Vite+ (`vp`)](https://viteplus.dev/)** and **pnpm workspaces**. Runs as a web application and compiles to a native desktop client via **Tauri v2**.
 
-## UI Preview
-
 ![14Hz Voice and Chat Room](docs/screenshots/room.png)
 
 ## Architecture
