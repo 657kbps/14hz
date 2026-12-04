@@ -119,11 +119,3 @@ curl http://localhost:9000/health
 ```bash
 docker compose -f apps/server/docker-compose.yml up -d --build
 ```
-
-## Improvements Over Upstream (`14hz` + `14hz-server`)
-
-- **Monorepo + Shared Typed Protocol (`@14hz/protocol`)**: Eliminated duplicated event constants and ad-hoc payloads; added strict Socket.IO typed events and robust address parsing supporting IPv4, IPv6, domains, custom ports, and explicit `http://`/`https://`/`ws://`/`wss://` URLs (fixing `tauri://` protocol breakage).
-- **Single-Port Signaling + PeerJS**: Mounted `ExpressPeerServer` alongside Socket.IO on one port with custom WebSocket upgrade routing (`noServer: true` + `destroyUpgrade: false`), plus `/health` endpoint and graceful shutdown.
-- **Server Safety & Validation**: Fixed uncaught `Error('Id not exists')` crashes in `UserManager`, eliminated `initClient` timer/listener leaks, scoped `check_peer` to the caller's room, validated usernames/messages/latency, and fixed `"leaved"` -> `"left"`.
-- **WebRTC & React Reliability**: Fixed listener leaks and in-place state mutations in `useUsers` and `useMessages`, eliminated WebRTC call glare and skipped-muted-peer bugs, added real-time speaking indicators via `AudioContext` `AnalyserNode`, listen-only fallback when no mic is present, live mic switching, autoplay recovery, and full `MediaStreamTrack.stop()` cleanup.
-- **Modern Dependencies**: Upgraded React 19, Vite+ 1.9, TypeScript 7, Socket.IO 4.8, PeerJS 1.5, `@material/web` 2.5, and Tauri 2.13 while preserving the original Material Web UI.
