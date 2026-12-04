@@ -1,6 +1,6 @@
 # 14Hz
 
-A low-latency **WebRTC + Socket.IO** voice and text room application built as a TypeScript monorepo managed with **[Vite+ (`vp`)](https://viteplus.dev/)** and **pnpm workspaces**. Runs as a web application and compiles to a native desktop client via **Tauri v2**.
+A WebRTC + Socket.IO voice and text room demo application.
 
 ![14Hz Voice and Chat Room](docs/screenshots/room.png)
 
